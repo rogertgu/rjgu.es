@@ -542,8 +542,8 @@ section[id] {
 .portrait-photo {
     position: absolute;
     inset: 11%;
-    background: radial-gradient(ellipse 26% 38% at 50% 57%, white 85%, transparent),
-                linear-gradient(140deg, #c3ffea, #59d9b8);
+    background: radial-gradient(ellipse 26% 47% at 50% 50%, white 87%, transparent),
+                linear-gradient(140deg, #d9fff3, #8ee8cd);
     border-radius: 50%;
     overflow: hidden;
 }
