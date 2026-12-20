@@ -47,6 +47,12 @@ for (const file of files.filter(file => file.endsWith('.js'))) {
   }
 }
 
+// El perfil personal tampoco debe aparecer en los datos estructurados ni en el CV.
+for (const file of ['index.html', 'en/index.html', 'cv/es.html', 'cv/en.html']) {
+  const html = file.startsWith('cv/') ? readFileSync(join(root, file), 'utf8') : read(file);
+  report(!/github\.com\/rogertgu\b/i.test(html), `${file}: enlace al perfil de GitHub retirado`);
+}
+
 // ----- Páginas -----
 const episodePages = files.filter(file => /^cutrepodcast\/ep-\d+\/index\.html$/.test(file));
 report(episodePages.length > 0, 'cutrepodcast/: no se ha generado ninguna página de episodio');

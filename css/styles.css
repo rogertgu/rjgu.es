@@ -523,7 +523,7 @@ section[id] {
 .social:hover,
 .portrait svg { color: var(--accent); }
 
-.hero-text .hero-tagline { max-width: 46ch; }
+.hero-text .hero-tagline { max-width: 46ch; text-wrap: balance; }
 .hero-text .btn-row { align-items: center; }
 .social {
     margin-left: 12px;
@@ -611,8 +611,9 @@ section[id] {
     .hero-text .btn-row {
         display: grid;
         grid-template-columns: repeat(2, max-content);
-        row-gap: 16px;
+        row-gap: 8px;
     }
+    .hero-text .social { grid-column: 1 / -1; justify-self: center; padding: 8px; }
     .hero-text .btn { padding: 12px 14px; justify-content: center; }
 }
 
@@ -936,6 +937,19 @@ section[id] {
 .contact-mail:hover {
     color: var(--accent);
 }
+
+.copy-mail {
+    background: transparent;
+    border: 0;
+    color: var(--accent);
+    font: inherit;
+    padding: 10px 0;
+    cursor: pointer;
+}
+
+.copy-mail:not([hidden]) { display: block; }
+.copy-mail:hover { text-decoration: underline; }
+.copy-status { color: var(--muted); font-size: .9rem; }
 
 .contact-meta {
     font-family: var(--mono);

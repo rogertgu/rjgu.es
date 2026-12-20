@@ -63,7 +63,6 @@ Run these replacements across `index.html` and `en/index.html` (both languages):
 | `Network & Systems Administrator` | Your role / title | `<title>`, footer, JSON-LD |
 | `Palma de Mallorca` | Your location | Portrait caption and About |
 | `https://www.linkedin.com/in/rogert-guevara-uzcategui` | Your LinkedIn URL | Hero buttons + contact section, JSON-LD |
-| `https://github.com/rogertgu` | Your GitHub URL | Hero buttons + contact section, JSON-LD |
 | `https://rjgu.es/` | Your domain | `<link rel="alternate" hreflang>` in `<head>` of both files + `sitemap.xml` |
 
 A one-shot pass with `sed` (Linux/macOS, adjust strings):

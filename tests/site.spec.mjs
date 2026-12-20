@@ -284,3 +284,14 @@ test('movimiento reducido: sin animación de aparición', async ({ browser }) =>
   await expect(page.locator('#contacto .reveal').first()).toHaveCSS('opacity', '1');
   await context.close();
 });
+
+test('Contacto permite copiar el correo en ambos idiomas', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  for (const [path, message] of [['/', 'Correo copiado'], ['/en/', 'Email address copied']]) {
+    await page.goto(path + '#contacto');
+    const address = await page.locator('.contact-mail').innerText();
+    await page.locator('.copy-mail').click();
+    await expect(page.locator('.copy-status')).toHaveText(message);
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(address);
+  }
+});

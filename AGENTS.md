@@ -1,7 +1,7 @@
 # rjgu.es
 
 ## Objetivo
-Web personal/portfolio de Rogert Guevara (Network & Systems Administrator) en https://rjgu.es, en español (`/`) e inglés (`/en/`). Sitio estático sin framework; el build solo copia lo público y genera las páginas de los episodios del podcast.
+Web personal/portfolio de Rogert Guevara (Network Solutions Engineer) en https://rjgu.es, en español (`/`) e inglés (`/en/`). Sitio estático sin framework; el build solo copia lo público y genera las páginas de los episodios del podcast.
 
 ## Ubicación y estructura
 - Ruta: `~/work/rjgu/rjgu.es` (TARS-11). Remoto: `git@github.com:rogertgu/rjgu.es.git` (privado), rama `main`.
@@ -36,7 +36,7 @@ scripts/build-cv.sh /tmp/preview   # o en otra carpeta para previsualizar
 
 ## Estado actual
 (Actualizado 2026-12-20)
-- Rama `propuesta-portada-personal`, sin desplegar. Portada ES/EN con retrato, ubicación y proyectos antes de Sobre mí. Se retira el diagrama genérico. Inter local, SW v12.
+- Rama `propuesta-portada-personal`, sin desplegar. Portada ES/EN con retrato, ubicación y proyectos antes de Sobre mí. Se retira el diagrama genérico. Inter local, SW v13. Portada y CV sin perfil de GitHub, contacto con opción de copiar el correo.
 - Publicadas (2026-10-24) las páginas por episodio del podcast (`/cutrepodcast/ep-N/`): CI verde (run 40079138749, 49 pruebas); verificado en producción: 34 páginas (11 en el sitemap, 1-23 en `noindex`), la lista ES/EN enlaza las 34, `ep-99` da 404, SW v10 y ningún enlace a iVoox.
 - Ep. 1-23 transcritos (2026-10-24, en el repo del podcast): las 34 páginas son indexables y están en el sitemap (verificado en producción tras el deploy 40095883542). El aviso podcast → rjgu.es está programado; falta el secreto `RJGU_DEPLOY_TOKEN` en `rogertgu/cutrepodcast`.
 - 2026-12-20: Proyectos solo con **FROGLM y Cutrepodcast** (decisión de Rogert, para una web más profesional). Quitadas las tarjetas de Rogert's Homelab Live (pixel-art lofi) y de Homelab (Hermes/OpenClaw); `/lofi/` deja de publicarse. SW v11.
@@ -52,13 +52,13 @@ scripts/build-cv.sh /tmp/preview   # o en otra carpeta para previsualizar
 0. Podcast: crear el token `RJGU_DEPLOY_TOKEN` (fine-grained, solo `rogertgu/rjgu.es`, permiso Actions: Read and write) y guardarlo como secreto en `rogertgu/cutrepodcast`; sin él, el paso «Rehacer rjgu.es» solo avisa y las páginas llegan con el cron.
 1. CV: añadir formación e idiomas cuando Rogert los dé (no inventarlos) y, si los aporta, logros concretos por puesto en OmniAccess. Tras editar `cv/*.html`: `scripts/build-cv.sh`.
 2. La doc del homelab (`~/homelab/infra/network/vlans.md`, 2026-09-27) sitúa MAMA y CRIS en la VLAN 24; Rogert dice (2026-10-11) que los agentes de terceros están aislados. Si se toca esa doc, actualizarla allí (otro repo).
-3. Revisar la propuesta de portada con Rogert antes de integrar en main.
+3. Revisar con Rogert la portada y los CV antes de integrar en main. La web publicada aún enlaza a GitHub.
 4. Si se quiere volver a enseñar el homelab o el lofi, decidir con Rogert cómo encaja en una web profesional (p. ej. una línea en Sobre mí en vez de tarjeta).
 
 ## Decisiones y restricciones
 - Sitio estático sin framework ni compilación: `_site/` es una copia de los ficheros públicos (lista blanca) más las páginas de episodio que genera `scripts/podcast-pages.mjs`. Mantenerlo así salvo que se pida otra cosa.
 - Rutas relativas (`img/...`, `../js/...` en `/en/`) para que funcione tanto en local como en Pages.
-- Si cambian los ficheros que se cachean, actualizar la lista y subir `CACHE_NAME` en `service-worker.js` (ahora `portfolio-cache-v12`).
+- Si cambian los ficheros que se cachean, actualizar la lista y subir `CACHE_NAME` en `service-worker.js` (ahora `portfolio-cache-v13`).
 - Sin enlaces a iVoox desde 2026-10-24 (portada, `/cutrepodcast/` ES/EN y páginas de episodio) hasta que Rogert confirme que allí está arreglado el cambio de hosting (ver `~/work/rjgu/cutrepodcast/AGENTS.md`). Hay un comentario `<!-- iVoox: … -->` donde iba cada enlace; URL del programa: `https://www.ivoox.com/podcast-cutrepodcast-noticias-tecnologia_sq_f12725526_1.html`. Al restaurarlos, quitar la prueba «sin enlaces a iVoox».
 - Las páginas de episodio se generan en el build, no se commitean (dependen del bucket, que cambia a diario o al retirar episodios desde el panel).
 - La foto de la web es `img/profile.webp` (480 px); `img/profile.jpg` (800 px) solo para `og:image` y JSON-LD.
@@ -86,3 +86,4 @@ scripts/build-cv.sh /tmp/preview   # o en otra carpeta para previsualizar
 - 2026-10-24 — Claude Code — Ep. 1-23 del podcast transcritos (Gemini, 0,41 $) y web rehecha: 34 páginas indexables. Disparo de `deploy.yml` desde el pipeline del podcast (falta el token).
 - 2026-12-20 — Claude Code — Web más profesional a petición de Rogert: Proyectos solo con FROGLM y Cutrepodcast (ES/EN). Quitadas las tarjetas de Homelab Live y Homelab, `lofi/` (~60 MB) e `img/lofi.png`, su CSS (`project-wide`, `project-media`, `project-shot`, `project-facts`, `.spec`) y la captura del precache (SW v11). Prueba nueva: solo esas dos tarjetas y `/lofi/` en 404.
 - 2026-12-20 — Codex — Propuesta personal en rama separada. Validación estática con el feed real, lint de portadas y listas ES/EN, capturas de 320 a 1440 px y tres pruebas móviles (proyectos, tema y menú) correctas. Pendiente la suite completa. Para volver a la versión publicada, cambiar a main.
+- 2026-12-20 — Codex — Retirado el perfil de GitHub de portadas, JSON-LD y CV ES/EN por decisión de Rogert. PDF de una página A4 verificados, sin enlaces al perfil. Puesto actual y experiencia en portada, textos de proyectos revisados y copia del correo probada con Playwright en escritorio y móvil. Sin desbordes de 320 a 1366 px. Validación con catálogo real correcta. El fixture de Playwright referencia tres audios simulados que no existen para la validación estática. Confirmado 404 de /lofi/ en producción. Pendientes suite completa y decisión de despliegue.

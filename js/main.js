@@ -38,6 +38,24 @@
         try { localStorage.setItem(THEME_KEY, next); } catch (error) { /* modo privado */ }
     });
 
+    // ----- Contacto -----
+    const copyMail = document.querySelector('.copy-mail');
+    if (copyMail && navigator.clipboard?.writeText) {
+        const address = document.querySelector('.contact-mail').textContent.trim();
+        const status = document.querySelector('.copy-status');
+        copyMail.hidden = false;
+        copyMail.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(address);
+                status.textContent = isEnglish ? 'Email address copied' : 'Correo copiado';
+            } catch {
+                status.textContent = isEnglish
+                    ? 'Select the address above to copy it manually.'
+                    : 'Selecciona la dirección de arriba para copiarla manualmente.';
+            }
+        });
+    }
+
     // ----- Menú móvil -----
     const nav = document.querySelector('.main-nav');
     const menuToggle = document.querySelector('.menu-toggle');
