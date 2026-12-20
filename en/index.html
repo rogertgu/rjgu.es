@@ -34,7 +34,7 @@
         })();
     </script>
 
-    <link rel="preload" href="../fonts/jetbrains-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
@@ -44,8 +44,8 @@
         <div class="container nav-inner">
             <a href="#inicio" class="logo" aria-label="RJGU"><span class="prompt">~/</span>rjgu<span class="cursor" aria-hidden="true"></span></a>
             <div id="site-navigation" class="nav-links">
-                <a href="#sobre-mi" class="nav-link">About</a>
                 <a href="#proyectos" class="nav-link">Projects</a>
+                <a href="#sobre-mi" class="nav-link">About</a>
                 <a href="#experiencia" class="nav-link">Experience</a>
                 <a href="#stack" class="nav-link">Stack</a>
                 <a href="#contacto" class="nav-link">Contact</a>
@@ -72,67 +72,44 @@
         <div class="container">
             <div class="hero-grid">
                 <div class="hero-text">
-                    <p class="hero-kicker">Network &amp; Systems Administrator · Palma, Spain</p>
-                    <h1>Rogert Guevara Uzcátegui</h1>
-                    <p class="hero-tagline">I design and run <strong>networks and systems for enterprise clients</strong>. Off the clock I build Proxmox homelabs and AI-powered tools.</p>
+                    <p class="hero-kicker">Networks &amp; systems</p>
+                    <h1>Rogert Guevara <br>Uzcátegui<span aria-hidden="true">.</span></h1>
+                    <p class="hero-tagline">I design networks and manage systems at <strong>OmniAccess</strong>. At home I tinker with Proxmox and build things like an AI model comparison site and an automated podcast.</p>
                     <div class="btn-row">
                         <a href="mailto:rogert@rjgu.es" class="btn btn-primary arrow arrow-right">Get in touch</a>
                         <a href="../Rogert-Guevara-CV-EN.pdf" class="btn arrow arrow-down" download>CV (PDF)</a>
-                        <a href="https://www.linkedin.com/in/rogert-guevara-uzcategui" class="btn arrow arrow-ext" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a href="https://github.com/rogertgu" class="btn arrow arrow-ext" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a href="https://www.linkedin.com/in/rogert-guevara-uzcategui" class="social arrow arrow-ext" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://github.com/rogertgu" class="social arrow arrow-ext" target="_blank" rel="noopener noreferrer">GitHub</a>
                     </div>
                 </div>
-                <figure class="topology">
-                    <figcaption class="panel-bar">
-                        <span>~/lab/topology</span>
-                        <span class="live">up</span>
+                <figure class="portrait">
+                    <div class="portrait-photo">
+                        <img src="../img/profile.webp" alt="Portrait of Rogert Guevara" width="480" height="480" fetchpriority="high">
+                    </div>
+                    <svg class="orbit" viewBox="0 0 400 400" fill="none" stroke="currentColor" aria-hidden="true">
+                        <circle cx="200" cy="200" r="172" opacity=".35"/>
+                        <circle cx="200" cy="200" r="198" stroke-dasharray="2 7" opacity=".55"/>
+                        <g fill="currentColor"><circle cx="104" cy="57" r="4"/><circle cx="367" cy="241" r="5"/><circle cx="58" cy="338" r="3"/></g>
+                        <g stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="310" y="52" width="54" height="54" rx="15"/>
+                            <path d="m325 71 8 8-8 8m12 0h11"/>
+                            <rect x="14" y="239" width="54" height="54" rx="15"/>
+                            <path d="M37 253h8v8h-8zM27 271h8v8h-8zM47 271h8v8h-8zM41 261v5m-10 5v-5h20v5"/>
+                        </g>
+                    </svg>
+                    <figcaption>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                        Palma de Mallorca
                     </figcaption>
-                    <div class="topology-canvas"></div>
                 </figure>
             </div>
-            <dl class="statusline">
-            <div>
-                <dt>experience</dt>
-                <dd>15+ years</dd>
-            </div>
-            <div>
-                <dt>current role</dt>
-                <dd>Network Solutions Engineer @ OmniAccess</dd>
-            </div>
-            <div>
-                <dt>based in</dt>
-                <dd>Palma, Balearic Islands</dd>
-            </div>
-            <div>
-                <dt>status</dt>
-                <dd><span class="status-dot" aria-hidden="true"></span>Available for projects</dd>
-            </div>
-            </dl>
         </div>
     </section>
 
-    <section id="sobre-mi" class="section">
+    <section id="proyectos" class="section">
         <div class="container">
             <header class="section-head reveal">
                 <span class="section-index">01</span>
-                <h2>About</h2>
-            </header>
-            <div class="about reveal">
-                <figure class="about-photo">
-                    <img src="../img/profile.webp" alt="Photo of Rogert Guevara" width="480" height="480" loading="lazy" decoding="async">
-                </figure>
-                <div class="about-text">
-                    <p>My approach is practical: I choose the best tool for each challenge. I enjoy designing robust networks with <strong>MikroTik</strong>, implementing perimeter security with <strong>FortiGate</strong> and deploying high-capacity wireless solutions with <strong>Ubiquiti</strong>.</p>
-                    <p>My passion for technology extends to my hobbies: I run a homelab and build side projects, which you can see under <a href="#proyectos">Projects</a>.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="proyectos" class="section section-alt">
-        <div class="container">
-            <header class="section-head reveal">
-                <span class="section-index">02</span>
                 <h2>Projects</h2>
             </header>
             <div class="projects">
@@ -144,8 +121,8 @@
                             <span class="project-url">froglm.com</span>
                         </div>
                     </div>
-                    <p class="project-tagline">Fair Ranking Of Generative Language Models</p>
-                    <p class="project-desc">Browse, filter and rank AI language models. Top picks by size tier, best value per token, best for self-hosting. Live data from artificialanalysis.ai.</p>
+                    <p class="project-tagline">AI model comparison</p>
+                    <p class="project-desc">I built FROGLM to compare models by price, speed and benchmark scores. You can also filter for models that fit your hardware.</p>
                     <div class="btn-row">
                         <a href="https://froglm.com/" class="btn btn-primary arrow arrow-ext" target="_blank" rel="noopener noreferrer">Visit froglm.com</a>
                     </div>
@@ -158,8 +135,8 @@
                             <span class="project-url">daily podcast</span>
                         </div>
                     </div>
-                    <p class="project-tagline">Daily tech news, written and voiced by AI (in Spanish)</p>
-                    <p class="project-desc">A fully automated tech podcast: every weekday at 7:00 (Madrid) an AI reads the news, writes a humorous script, voices it and draws the cover.</p>
+                    <p class="project-tagline">Tech news in Spanish, with a sense of humour</p>
+                    <p class="project-desc">I automated a weekday podcast. AI reads the news, writes the script, voices the hosts and creates the artwork for each episode.</p>
                     <div class="btn-row">
                         <a href="cutrepodcast/" class="btn btn-primary arrow arrow-right">Listen to episodes</a>
                         <!-- iVoox: quitado el 2026-10-24 hasta que se arregle allí el cambio de hosting; volver a añadir el enlace .btn aquí. -->
@@ -167,6 +144,19 @@
                         <a href="https://cutrepodcast.rjgu.es/feed.xml" class="btn arrow arrow-ext" target="_blank" rel="noopener noreferrer">RSS</a>
                     </div>
                 </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre-mi" class="section section-alt">
+        <div class="container">
+            <header class="section-head reveal">
+                <span class="section-index">02</span>
+                <h2>About</h2>
+            </header>
+            <div class="about reveal">
+                <p>I’ve worked in networks and systems for over 15 years. Today I’m a Network Solutions Engineer at OmniAccess in Palma de Mallorca.</p>
+                <p>At work I configure MikroTik routers, FortiGate firewalls and Ubiquiti Wi-Fi networks. My home lab is where I test network changes and spin up virtual machines with Proxmox.</p>
             </div>
         </div>
     </section>
@@ -190,7 +180,7 @@
                                 <span class="timeline-date">Mar 2024 – present</span>
                                 <div class="timeline-role-body">
                                     <h4>Network Solutions Engineer</h4>
-                                    <p>Virtualization and VM management in Proxmox and VMware. Design and implementation of robust, secure network solutions for enterprise clients.</p>
+                                    <p>I manage virtual machines in Proxmox and VMware and design and deploy networks for businesses.</p>
                                     <div class="tags">
                                         <span class="tag">Proxmox</span>
                                         <span class="tag">VMware</span>
@@ -364,7 +354,7 @@
             </header>
             <div class="contact reveal">
                 <div>
-                    <p class="contact-intro">Got a project in mind or want to talk networking and systems? Drop me a line.</p>
+                    <p class="contact-intro">I’m available for networking and systems projects. If you have something in mind, drop me a line.</p>
                     <a href="mailto:rogert@rjgu.es" class="contact-mail">rogert@rjgu.es</a>
                 </div>
                 <dl class="contact-meta">
@@ -394,7 +384,6 @@
     </footer>
 
     <script src="../js/main.js"></script>
-    <script src="../js/topology.js"></script>
 
     <!-- Service Worker para PWA -->
     <script>

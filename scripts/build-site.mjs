@@ -21,6 +21,8 @@ export const PUBLIC = [
   'img',
   'fonts/jetbrains-mono-latin-wght.woff2',
   'fonts/JetBrainsMono-OFL.txt',
+  'fonts/inter-latin-wght.woff2',
+  'fonts/Inter-OFL.txt',
   'manifest.json',
   'service-worker.js',
   'sitemap.xml',

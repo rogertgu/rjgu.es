@@ -34,7 +34,7 @@
         })();
     </script>
 
-    <link rel="preload" href="fonts/jetbrains-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -44,8 +44,8 @@
         <div class="container nav-inner">
             <a href="#inicio" class="logo" aria-label="RJGU"><span class="prompt">~/</span>rjgu<span class="cursor" aria-hidden="true"></span></a>
             <div id="site-navigation" class="nav-links">
-                <a href="#sobre-mi" class="nav-link">Sobre mí</a>
                 <a href="#proyectos" class="nav-link">Proyectos</a>
+                <a href="#sobre-mi" class="nav-link">Sobre mí</a>
                 <a href="#experiencia" class="nav-link">Experiencia</a>
                 <a href="#stack" class="nav-link">Stack</a>
                 <a href="#contacto" class="nav-link">Contacto</a>
@@ -72,67 +72,44 @@
         <div class="container">
             <div class="hero-grid">
                 <div class="hero-text">
-                    <p class="hero-kicker">Network &amp; Systems Administrator · Palma de Mallorca</p>
-                    <h1>Rogert Guevara Uzcátegui</h1>
-                    <p class="hero-tagline">Diseño y opero <strong>redes y sistemas para clientes enterprise</strong>. Fuera del trabajo monto homelabs con Proxmox y construyo herramientas con IA.</p>
+                    <p class="hero-kicker">Redes y sistemas</p>
+                    <h1>Rogert Guevara <br>Uzcátegui<span aria-hidden="true">.</span></h1>
+                    <p class="hero-tagline">Diseño redes y administro sistemas en <strong>OmniAccess</strong>. En casa trasteo con Proxmox y hago proyectos como un comparador de IA y un podcast automático.</p>
                     <div class="btn-row">
                         <a href="mailto:rogert@rjgu.es" class="btn btn-primary arrow arrow-right">Escríbeme</a>
                         <a href="Rogert-Guevara-CV.pdf" class="btn arrow arrow-down" download>CV (PDF)</a>
-                        <a href="https://www.linkedin.com/in/rogert-guevara-uzcategui" class="btn arrow arrow-ext" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a href="https://github.com/rogertgu" class="btn arrow arrow-ext" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a href="https://www.linkedin.com/in/rogert-guevara-uzcategui" class="social arrow arrow-ext" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://github.com/rogertgu" class="social arrow arrow-ext" target="_blank" rel="noopener noreferrer">GitHub</a>
                     </div>
                 </div>
-                <figure class="topology">
-                    <figcaption class="panel-bar">
-                        <span>~/lab/topology</span>
-                        <span class="live">up</span>
+                <figure class="portrait">
+                    <div class="portrait-photo">
+                        <img src="img/profile.webp" alt="Foto de Rogert Guevara" width="480" height="480" fetchpriority="high">
+                    </div>
+                    <svg class="orbit" viewBox="0 0 400 400" fill="none" stroke="currentColor" aria-hidden="true">
+                        <circle cx="200" cy="200" r="172" opacity=".35"/>
+                        <circle cx="200" cy="200" r="198" stroke-dasharray="2 7" opacity=".55"/>
+                        <g fill="currentColor"><circle cx="104" cy="57" r="4"/><circle cx="367" cy="241" r="5"/><circle cx="58" cy="338" r="3"/></g>
+                        <g stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="310" y="52" width="54" height="54" rx="15"/>
+                            <path d="m325 71 8 8-8 8m12 0h11"/>
+                            <rect x="14" y="239" width="54" height="54" rx="15"/>
+                            <path d="M37 253h8v8h-8zM27 271h8v8h-8zM47 271h8v8h-8zM41 261v5m-10 5v-5h20v5"/>
+                        </g>
+                    </svg>
+                    <figcaption>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                        Palma de Mallorca
                     </figcaption>
-                    <div class="topology-canvas"></div>
                 </figure>
             </div>
-            <dl class="statusline">
-            <div>
-                <dt>experiencia</dt>
-                <dd>15+ años</dd>
-            </div>
-            <div>
-                <dt>puesto actual</dt>
-                <dd>Network Solutions Engineer @ OmniAccess</dd>
-            </div>
-            <div>
-                <dt>base</dt>
-                <dd>Palma, Islas Baleares</dd>
-            </div>
-            <div>
-                <dt>estado</dt>
-                <dd><span class="status-dot" aria-hidden="true"></span>Disponible para proyectos</dd>
-            </div>
-            </dl>
         </div>
     </section>
 
-    <section id="sobre-mi" class="section">
+    <section id="proyectos" class="section">
         <div class="container">
             <header class="section-head reveal">
                 <span class="section-index">01</span>
-                <h2>Sobre mí</h2>
-            </header>
-            <div class="about reveal">
-                <figure class="about-photo">
-                    <img src="img/profile.webp" alt="Foto de Rogert Guevara" width="480" height="480" loading="lazy" decoding="async">
-                </figure>
-                <div class="about-text">
-                    <p>Mi enfoque es práctico: elijo la mejor herramienta para cada desafío. Disfruto diseñando redes robustas con <strong>MikroTik</strong>, implementando seguridad perimetral con <strong>FortiGate</strong> y desplegando soluciones inalámbricas de alta capacidad con <strong>Ubiquiti</strong>.</p>
-                    <p>Mi pasión por la tecnología se extiende a mis aficiones: mantengo un homelab y desarrollo proyectos propios, que puedes ver en <a href="#proyectos">Proyectos</a>.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="proyectos" class="section section-alt">
-        <div class="container">
-            <header class="section-head reveal">
-                <span class="section-index">02</span>
                 <h2>Proyectos</h2>
             </header>
             <div class="projects">
@@ -144,8 +121,8 @@
                             <span class="project-url">froglm.com</span>
                         </div>
                     </div>
-                    <p class="project-tagline">Fair Ranking Of Generative Language Models</p>
-                    <p class="project-desc">Explora, filtra y rankea modelos de lenguaje IA. Mejores opciones por categoría de tamaño, mejor relación calidad/precio y aptos para self-hosting. Datos en vivo desde artificialanalysis.ai.</p>
+                    <p class="project-tagline">Comparador de modelos de IA</p>
+                    <p class="project-desc">Creé FROGLM para comparar modelos por precio, velocidad y resultados en pruebas. También puedes filtrar los que encajan en tu equipo.</p>
                     <div class="btn-row">
                         <a href="https://froglm.com/" class="btn btn-primary arrow arrow-ext" target="_blank" rel="noopener noreferrer">Visitar froglm.com</a>
                     </div>
@@ -158,8 +135,8 @@
                             <span class="project-url">podcast diario</span>
                         </div>
                     </div>
-                    <p class="project-tagline">Noticias tech diarias, escritas y locutadas por IA</p>
-                    <p class="project-desc">Podcast de tecnología 100 % automático: cada día laborable a las 7:00 una IA lee las noticias, escribe el guion con humor, lo locuta y genera la portada.</p>
+                    <p class="project-tagline">Noticias de tecnología con humor</p>
+                    <p class="project-desc">Automaticé un podcast que sale de lunes a viernes. La IA lee las noticias, escribe el guion, pone las voces y genera la portada de cada episodio.</p>
                     <div class="btn-row">
                         <a href="cutrepodcast/" class="btn btn-primary arrow arrow-right">Escuchar episodios</a>
                         <!-- iVoox: quitado el 2026-10-24 hasta que se arregle allí el cambio de hosting; volver a añadir el enlace .btn aquí. -->
@@ -167,6 +144,19 @@
                         <a href="https://cutrepodcast.rjgu.es/feed.xml" class="btn arrow arrow-ext" target="_blank" rel="noopener noreferrer">RSS</a>
                     </div>
                 </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre-mi" class="section section-alt">
+        <div class="container">
+            <header class="section-head reveal">
+                <span class="section-index">02</span>
+                <h2>Sobre mí</h2>
+            </header>
+            <div class="about reveal">
+                <p>Llevo más de 15 años trabajando con redes y sistemas. Hoy soy Network Solutions Engineer en OmniAccess, en Palma de Mallorca.</p>
+                <p>En el trabajo configuro routers MikroTik, cortafuegos FortiGate y redes wifi con Ubiquiti. En mi laboratorio puedo probar cambios de red y levantar máquinas virtuales con Proxmox.</p>
             </div>
         </div>
     </section>
@@ -190,7 +180,7 @@
                                 <span class="timeline-date">mar 2024 – actualidad</span>
                                 <div class="timeline-role-body">
                                     <h4>Network Solutions Engineer</h4>
-                                    <p>Virtualización y gestión de VMs en Proxmox y VMware. Diseño e implementación de soluciones de red robustas y seguras para clientes enterprise.</p>
+                                    <p>Administro máquinas virtuales en Proxmox y VMware y diseño e implanto redes para empresas.</p>
                                     <div class="tags">
                                         <span class="tag">Proxmox</span>
                                         <span class="tag">VMware</span>
@@ -364,7 +354,7 @@
             </header>
             <div class="contact reveal">
                 <div>
-                    <p class="contact-intro">¿Tienes un proyecto en mente o quieres hablar sobre redes y sistemas? Escríbeme.</p>
+                    <p class="contact-intro">Estoy disponible para proyectos de redes y sistemas. Si tienes algo en mente, escríbeme.</p>
                     <a href="mailto:rogert@rjgu.es" class="contact-mail">rogert@rjgu.es</a>
                 </div>
                 <dl class="contact-meta">
@@ -394,7 +384,6 @@
     </footer>
 
     <script src="js/main.js"></script>
-    <script src="js/topology.js"></script>
 
     <!-- Service Worker para PWA -->
     <script>

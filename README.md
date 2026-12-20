@@ -11,8 +11,8 @@ This repo is also intended as a **template** — fork it, swap the content, and 
 - Single-page, vanilla HTML + CSS + JS — no framework, no build step
 - Two languages out of the box (`/` Spanish, `/en/` English) with `hreflang` + `sitemap.xml` alternates for SEO
 - Dark theme by default with a light-mode toggle
-- "Engineering / terminal" look: one accent colour, self-hosted JetBrains Mono for headings, system font for body text
-- Hero with an animated SVG network topology (generic, not a real network); static with `prefers-reduced-motion`
+- Self-hosted Inter for headings and body copy, JetBrains Mono for technical details
+- Personal portrait with an inline SVG network motif
 - No external requests for fonts or icons (inline SVG + CSS masks)
 - PWA: installable, service-worker cache for offline use
 - Mobile-first, responsive nav with hamburger
@@ -57,12 +57,11 @@ Run these replacements across `index.html` and `en/index.html` (both languages):
 
 | Find | Replace with | Notes |
 |---|---|---|
-| `Rogert Guevara Uzcátegui` | Your full name | Hero `<h1>`, `<meta name="author">`, JSON-LD |
+| `Rogert Guevara Uzcátegui` | Your full name | Hero `<h1>` (split with `<br>`), `<meta name="author">`, JSON-LD |
 | `RJGU` | Your initials / brand | Nav logo, footer copyright |
 | `rogert@rjgu.es` | Your contact email | Hero CTA and contact section |
-| `Network & Systems Administrator` | Your role / title | `<title>`, hero kicker, footer, JSON-LD |
-| `Palma, Islas Baleares` | Your location (ES) | Hero status line |
-| `Palma, Balearic Islands` | Your location (EN) | Hero status line |
+| `Network & Systems Administrator` | Your role / title | `<title>`, footer, JSON-LD |
+| `Palma de Mallorca` | Your location | Portrait caption and About |
 | `https://www.linkedin.com/in/rogert-guevara-uzcategui` | Your LinkedIn URL | Hero buttons + contact section, JSON-LD |
 | `https://github.com/rogertgu` | Your GitHub URL | Hero buttons + contact section, JSON-LD |
 | `https://rjgu.es/` | Your domain | `<link rel="alternate" hreflang>` in `<head>` of both files + `sitemap.xml` |
@@ -77,15 +76,14 @@ sed -i 's|Rogert Guevara Uzcátegui|Your Name|g' index.html en/index.html
 
 ### 2. Profile photo
 
-The page shows `img/profile.webp` (480×480, greyscale via CSS); `img/profile.jpg` (800×800) is only used for link previews (`og:image`) and the JSON-LD block. Replace both, e.g. `convert photo.jpg -resize 480x480 -strip p.png && cwebp -q 85 p.png -o img/profile.webp`. If you change the filenames, update the `<img>` in both HTML files, `og:image`, the JSON-LD block and `service-worker.js`.
+The page shows `img/profile.webp` (480×480, white background recommended); `img/profile.jpg` (800×800) is only used for link previews (`og:image`) and the JSON-LD block. Replace both, e.g. `convert photo.jpg -resize 480x480 -strip p.png && cwebp -q 85 p.png -o img/profile.webp`. If you change the filenames, update the `<img>` in both HTML files, `og:image`, the JSON-LD block and `service-worker.js`.
 
 ### 3. Section content
 
 Edit directly in `index.html` (Spanish) and `en/index.html` (English). The main sections you'll want to update:
 
-- **Hero** (`#inicio`) — kicker, tagline, buttons and the `statusline` key/value list (experience, current role, location, availability)
-- **Topology diagram** — nodes and links are defined at the top of `js/topology.js`
-- **About** (`#sobre-mi`) — photo and the two `<p>` paragraphs
+- **Hero** (`#inicio`) includes the portrait, inline SVG, location, introductory text and links.
+- **About** (`#sobre-mi`) has two paragraphs.
 - **Projects** (`#proyectos`) — one `<article class="project">` per project, two per row (currently FROGLM and Cutrepodcast)
 - **Experience** (`#experiencia`) — one `timeline-item` per company with its `timeline-role` entries
 - **Stack** (`#stack`) — one `stack-row` per group; add `is-core` to a `chip` to highlight it as a core specialty. Certifications follow
@@ -101,10 +99,10 @@ All colors are CSS variables at the top of `css/styles.css`:
     --bg-alt: #0e1114;      /* alternating section bg */
     --surface: #12161b;     /* cards */
     --border: #222830;
-    --text: #e6e9ed;
-    --muted: #949ea9;       /* secondary text */
-    --accent: #00d4aa;      /* the only accent colour */
-    --accent-rgb: 0, 212, 170;
+    --text: #f6f7fa;
+    --muted: #b1bbc4;       /* secondary text */
+    --accent: #65edc2;      /* the only accent colour */
+    --accent-rgb: 101, 237, 194;
     /* ... */
 }
 ```
@@ -171,9 +169,8 @@ GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`):
 │   └── styles.css          # All styles, CSS variables at top, print rules at the end
 ├── js/
 │   ├── main.js             # Nav, theme toggle, scroll reveal, footer year
-│   ├── topology.js         # Animated SVG network diagram in the hero
 │   └── cutrepodcast.js     # Episode list + players for /cutrepodcast/ (fetched from the podcast bucket)
-├── fonts/                  # Self-hosted JetBrains Mono (+ Inter for the CV), OFL licences included
+├── fonts/                  # Self-hosted JetBrains Mono and Inter, OFL licences included
 ├── img/
 │   ├── profile.webp        # Photo shown on the page
 │   ├── profile.jpg         # Larger copy for link previews (og:image)
