@@ -4,7 +4,7 @@
  */
 
 // Nombre y versión de la caché
-const CACHE_NAME = 'portfolio-cache-v10';
+const CACHE_NAME = 'portfolio-cache-v11';
 const APP_ROOT = new URL('./', self.location).pathname;
 const assetUrl = path => `${APP_ROOT}${path.replace(/^\/+/, '')}`;
 
@@ -24,7 +24,6 @@ const urlsToCache = [
   assetUrl('img/profile.webp'),
   assetUrl('img/froglm.svg'),
   assetUrl('img/cutrepodcast.jpg'),
-  assetUrl('img/lofi.png'),
   assetUrl('img/favicon.svg'),
   assetUrl('img/icons/icon-72x72.png'),
   assetUrl('img/icons/icon-96x96.png'),

@@ -718,77 +718,6 @@ section[id] {
     margin-top: auto;
 }
 
-.project-wide {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px 48px;
-}
-
-.project-wide .project-desc {
-    margin-bottom: 0;
-}
-
-.project-media {
-    grid-template-columns: 1.1fr 1fr;
-    gap: 32px;
-    align-items: center;
-}
-
-.project-shot img {
-    width: 100%;
-    height: auto;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    transition: border-color var(--ease);
-}
-
-.project-shot:hover img {
-    border-color: var(--accent);
-}
-
-.project-media .project-desc {
-    margin-bottom: 14px;
-}
-
-.project-facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 22px;
-}
-
-.project-facts li {
-    padding: 2px 8px;
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    color: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-}
-
-.spec {
-    font-family: var(--mono);
-    font-size: 0.82rem;
-    border-left: 1px solid var(--border);
-    padding-left: 24px;
-}
-
-.spec div {
-    display: grid;
-    grid-template-columns: 110px 1fr;
-    gap: 12px;
-    padding: 6px 0;
-}
-
-.spec div + div {
-    border-top: 1px dashed var(--border);
-}
-
-.spec dt {
-    color: var(--faint);
-}
-
 /* ===== EXPERIENCIA ===== */
 .timeline {
     position: relative;
@@ -1411,16 +1340,6 @@ section[id] {
         grid-template-columns: repeat(2, auto);
         justify-content: start;
     }
-
-    .project-wide {
-        grid-template-columns: 1fr;
-    }
-
-    .spec {
-        border-left: 0;
-        padding-left: 0;
-        margin-top: 16px;
-    }
 }
 
 @media (max-width: 860px) {
@@ -1520,10 +1439,6 @@ section[id] {
 
     .timeline-role {
         grid-template-columns: 1fr;
-    }
-
-    .spec div {
-        grid-template-columns: 90px 1fr;
     }
 
     .podcast-intro {

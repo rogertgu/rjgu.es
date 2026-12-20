@@ -39,7 +39,7 @@ try {
   errors.push(`package.json: JSON inválido (${error.message})`);
 }
 
-for (const file of files.filter(file => file.endsWith('.js') && !file.startsWith('lofi/'))) {
+for (const file of files.filter(file => file.endsWith('.js'))) {
   try {
     execFileSync(process.execPath, ['--check', join(site, file)], { stdio: 'pipe' });
   } catch {
@@ -75,7 +75,7 @@ for (const file of pages) {
     report(existsSync(join(site, target)), `${file}: referencia local inexistente: ${reference}`);
   }
 }
-report(existsSync(join(site, 'lofi/index.html')), 'lofi/index.html: no existe');
+report(!existsSync(join(site, 'lofi')), 'lofi/: retirado de la web el 2026-12-20, no debe publicarse');
 
 // ----- Manifest y service worker -----
 const manifest = JSON.parse(read('manifest.json'));

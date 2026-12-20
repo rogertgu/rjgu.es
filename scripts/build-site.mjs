@@ -16,7 +16,6 @@ export const PUBLIC = [
   '404.html',
   'en',
   'cutrepodcast',
-  'lofi',
   'css',
   'js',
   'img',
@@ -31,7 +30,7 @@ export const PUBLIC = [
   'Rogert-Guevara-CV-EN.pdf'
 ];
 
-// Nunca se publican, aunque estén dentro de una carpeta pública (p. ej. lofi/README.md)
+// Nunca se publican, aunque estén dentro de una carpeta pública (p. ej. un README.md)
 const skip = source => {
   const name = basename(source);
   return name.endsWith('.md') || name.startsWith('.');

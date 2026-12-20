@@ -96,10 +96,19 @@ test('sin enlaces a iVoox mientras no se arregle allí el hosting', async ({ pag
 });
 
 test('no se publican ficheros internos', async ({ request }) => {
-  for (const path of ['/AGENTS.md', '/README.md', '/package.json', '/scripts/validate.mjs', '/cv/es.html', '/lofi/README.md', '/tests/site.spec.mjs']) {
+  for (const path of ['/AGENTS.md', '/README.md', '/package.json', '/scripts/validate.mjs', '/cv/es.html', '/tests/site.spec.mjs']) {
     const response = await request.get(path);
     expect(response.status(), path).toBe(404);
   }
+});
+
+test('Proyectos: solo FROGLM y Cutrepodcast; /lofi/ retirado', async ({ page, request }) => {
+  for (const path of ['/', '/en/']) {
+    await page.goto(path);
+    await expect(page.locator('#proyectos .project h3'), path).toHaveText(['FROGLM', 'Cutrepodcast']);
+    await expect(page.locator('a[href*="lofi"]'), path).toHaveCount(0);
+  }
+  expect((await request.get('/lofi/')).status()).toBe(404);
 });
 
 test('cambio de tema: se aplica y se recuerda', async ({ page }) => {

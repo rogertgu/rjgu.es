@@ -17,7 +17,7 @@ Web personal/portfolio de Rogert Guevara (Network & Systems Administrator) en ht
 - `scripts/validate.mjs`: construye `_site/` y lo valida (JSON, sintaxis JS, `<main>`/un `<h1>`, referencias locales, manifest y precache del SW, y que no se publique nada interno).
 - `tests/site.spec.mjs` + `playwright.config.mjs`: pruebas de humo en Chromium (escritorio y móvil) contra `_site/`; el JSON del podcast sale de `tests/fixtures/episodes.json`. `.htmlvalidate.json`: reglas de `html-validate`.
 - `404.html`: página de error propia; rutas absolutas porque GitHub Pages la sirve en cualquier URL.
-- `lofi/`: **generado, no editar aquí** (ver `lofi/README.md`). Es la versión pública de Rogert's Homelab Live; la genera y sube directamente a `main` el repo `rogertgu/homelab-live` (`~/projects/homelab-live`, `tools/deploy-rjgu.sh`). La portada lo enlaza desde la tarjeta `#homelab-live`; su captura es `img/lofi.png` (PNG: el pixel art pesa ~32 KB sin pérdidas, frente a ~100 KB en JPEG). Se rehace con Playwright a 1152×648, capturando solo el canvas de `https://rjgu.es/lofi/?shot=1&nointro=1&seed=1&still=1&hour=20.8&date=2026-07-15` (atardecer de verano con velero; elegida por Rogert el 2026-10-19) tras esperar ~5 s. Por eso `origin/main` puede tener commits nuevos: hacer `git fetch` e integrar antes de publicar.
+- `lofi/` (Rogert's Homelab Live, escena pixel-art) **retirado el 2026-12-20**: ni tarjeta ni `/lofi/` (da 404). La lista blanca ya no lo incluye y `validate.mjs` falla si `_site/lofi` reaparece. Para recuperarlo: `git show 609fcb7:lofi/…` (último build publicado, con `img/lofi.png` y la tarjeta en `index.html`/`en/index.html`) o `tools/deploy-rjgu.sh` en `~/projects/homelab-live`, y volver a añadir `lofi` a `PUBLIC` en `build-site.mjs`.
 
 ## Cómo ejecutar / probar / desplegar
 ```bash
@@ -30,17 +30,18 @@ npm run serve                      # sirve _site/ en http://127.0.0.1:8765/
 scripts/build-cv.sh                # regenera los PDF del CV en la raíz
 scripts/build-cv.sh /tmp/preview   # o en otra carpeta para previsualizar
 ```
-- Despliegue: GitHub Actions (`.github/workflows/deploy.yml`): en cada push y PR, Playwright (con `_site/` del fixture del podcast) y después validación + `html-validate` del `_site/` real; en push a `main` sube ese `_site/` a GitHub Pages. También se rehace y despliega L-V a las 06:30 y 12:30 UTC (cron, para publicar las páginas de los episodios nuevos; el cron de GitHub puede llegar con horas de retraso) y cuando el pipeline del podcast publica, edita, retira o restaura un episodio (paso «Rehacer rjgu.es» de `daily.yml`/`jobs.yml` en `rogertgu/cutrepodcast`, que lanza `deploy.yml` con `workflow_dispatch`; secreto `RJGU_DEPLOY_TOKEN` allí). Si fallan las pruebas no se despliega (y los builds de `lofi/` que sube homelab-live también pasan por aquí). `CNAME` = `rjgu.es`. DNS en Cloudflare **sin proxy** (nube gris) desde 2026-10-11: `rjgu.es` A/AAAA → IPs de GitHub Pages y `www` CNAME → `rogertgu.github.io`; HTTPS con el certificado de GitHub (Let's Encrypt).
+- Despliegue: GitHub Actions (`.github/workflows/deploy.yml`): en cada push y PR, Playwright (con `_site/` del fixture del podcast) y después validación + `html-validate` del `_site/` real; en push a `main` sube ese `_site/` a GitHub Pages. También se rehace y despliega L-V a las 06:30 y 12:30 UTC (cron, para publicar las páginas de los episodios nuevos; el cron de GitHub puede llegar con horas de retraso) y cuando el pipeline del podcast publica, edita, retira o restaura un episodio (paso «Rehacer rjgu.es» de `daily.yml`/`jobs.yml` en `rogertgu/cutrepodcast`, que lanza `deploy.yml` con `workflow_dispatch`; secreto `RJGU_DEPLOY_TOKEN` allí). Si fallan las pruebas no se despliega. `CNAME` = `rjgu.es`. DNS en Cloudflare **sin proxy** (nube gris) desde 2026-10-11: `rjgu.es` A/AAAA → IPs de GitHub Pages y `www` CNAME → `rogertgu.github.io`; HTTPS con el certificado de GitHub (Let's Encrypt).
 - **Hacer push a `main` publica la web en producción.**
 - En local `/cutrepodcast/` muestra el mensaje de error (con el enlace al RSS): el CORS del bucket R2 solo admite el origen `rjgu.es`. Para probar con datos, descargar el JSON y servirlo con `page.route` de Playwright.
 
 ## Estado actual
-(Actualizado 2026-10-24)
+(Actualizado 2026-12-20)
 - Publicadas (2026-10-24) las páginas por episodio del podcast (`/cutrepodcast/ep-N/`): CI verde (run 40079138749, 49 pruebas); verificado en producción: 34 páginas (11 en el sitemap, 1-23 en `noindex`), la lista ES/EN enlaza las 34, `ep-99` da 404, SW v10 y ningún enlace a iVoox.
 - Ep. 1-23 transcritos (2026-10-24, en el repo del podcast): las 34 páginas son indexables y están en el sitemap (verificado en producción tras el deploy 40095883542). El aviso podcast → rjgu.es está programado; falta el secreto `RJGU_DEPLOY_TOKEN` en `rogertgu/cutrepodcast`.
-- Publicado en rjgu.es el rediseño B ("ingeniería/terminal"): portada con topología + línea de estado, Sobre mí, Proyectos (FROGLM, Cutrepodcast, Homelab con agentes Hermes/OpenClaw), Experiencia agrupada por empresa, Stack (sin porcentajes; `is-core` = especialidad principal) + certificaciones, Contacto.
+- 2026-12-20: Proyectos solo con **FROGLM y Cutrepodcast** (decisión de Rogert, para una web más profesional). Quitadas las tarjetas de Rogert's Homelab Live (pixel-art lofi) y de Homelab (Hermes/OpenClaw); `/lofi/` deja de publicarse. SW v11.
+- Publicado en rjgu.es el rediseño B ("ingeniería/terminal"): portada con topología + línea de estado, Sobre mí, Proyectos (en 2026-10: FROGLM, Cutrepodcast, Homelab con agentes Hermes/OpenClaw), Experiencia agrupada por empresa, Stack (sin porcentajes; `is-core` = especialidad principal) + certificaciones, Contacto.
 - CV nuevo publicado: `Rogert-Guevara-CV.pdf` (ES, enlazado desde `/`) y `Rogert-Guevara-CV-EN.pdf` (EN, enlazado desde `/en/`), generados desde `cv/`.
-- Publicadas la página `/cutrepodcast/` (ES/EN, todos los episodios) y la tarjeta "Rogert's Homelab Live" (→ `/lofi/`).
+- Publicada la página `/cutrepodcast/` (ES/EN, todos los episodios).
 - Desde 2026-10-23 solo se publica `_site/` (lista blanca) y el CI valida y prueba antes de desplegar (primera ejecución OK: run 39907862227, 35 pruebas). Verificado en producción: los ficheros internos dan 404, 404 propia, SW v9, podcast con 33 episodios.
 - Proxy de Cloudflare quitado (2026-10-11) porque los bloqueos de LaLiga cortan las IPs compartidas de Cloudflare en las operadoras españolas durante los partidos. `cutrepodcast.rjgu.es` (R2) sigue con proxy y sigue afectado. Marcha atrás: volver a poner los 9 registros (4 A, 4 AAAA de `rjgu.es` y el CNAME `www`) en «Proxied».
 - `cutrepodcast.rjgu.es/` (raíz del bucket R2, que no tiene index) redirige con 302 a `https://rjgu.es/cutrepodcast/` mediante una Redirect Rule de la zona `rjgu.es` en Cloudflare (ruleset `http_request_dynamic_redirect`, regla `b03a9af2…`). Solo afecta a la ruta `/`.
@@ -51,11 +52,12 @@ scripts/build-cv.sh /tmp/preview   # o en otra carpeta para previsualizar
 1. CV: añadir formación e idiomas cuando Rogert los dé (no inventarlos) y, si los aporta, logros concretos por puesto en OmniAccess. Tras editar `cv/*.html`: `scripts/build-cv.sh`.
 2. La doc del homelab (`~/homelab/infra/network/vlans.md`, 2026-09-27) sitúa MAMA y CRIS en la VLAN 24; Rogert dice (2026-10-11) que los agentes de terceros están aislados. Si se toca esa doc, actualizarla allí (otro repo).
 3. Opcional: renombrar `vm-01`/`vm-02` de la topología a `hermes`/`openclaw`.
+4. Si se quiere volver a enseñar el homelab o el lofi, decidir con Rogert cómo encaja en una web profesional (p. ej. una línea en Sobre mí en vez de tarjeta).
 
 ## Decisiones y restricciones
 - Sitio estático sin framework ni compilación: `_site/` es una copia de los ficheros públicos (lista blanca) más las páginas de episodio que genera `scripts/podcast-pages.mjs`. Mantenerlo así salvo que se pida otra cosa.
 - Rutas relativas (`img/...`, `../js/...` en `/en/`) para que funcione tanto en local como en Pages.
-- Si cambian los ficheros que se cachean, actualizar la lista y subir `CACHE_NAME` en `service-worker.js` (ahora `portfolio-cache-v10`).
+- Si cambian los ficheros que se cachean, actualizar la lista y subir `CACHE_NAME` en `service-worker.js` (ahora `portfolio-cache-v11`).
 - Sin enlaces a iVoox desde 2026-10-24 (portada, `/cutrepodcast/` ES/EN y páginas de episodio) hasta que Rogert confirme que allí está arreglado el cambio de hosting (ver `~/work/rjgu/cutrepodcast/AGENTS.md`). Hay un comentario `<!-- iVoox: … -->` donde iba cada enlace; URL del programa: `https://www.ivoox.com/podcast-cutrepodcast-noticias-tecnologia_sq_f12725526_1.html`. Al restaurarlos, quitar la prueba «sin enlaces a iVoox».
 - Las páginas de episodio se generan en el build, no se commitean (dependen del bucket, que cambia a diario o al retirar episodios desde el panel).
 - La foto de la web es `img/profile.webp` (480 px); `img/profile.jpg` (800 px) solo para `og:image` y JSON-LD.
@@ -81,3 +83,4 @@ scripts/build-cv.sh /tmp/preview   # o en otra carpeta para previsualizar
 - 2026-10-24 — Claude Code — Quitados los enlaces a iVoox (portada, página del podcast y páginas de episodio) hasta que se arregle allí el hosting; el botón principal de `/cutrepodcast/` pasa a «Ver episodios».
 - 2026-10-24 — Claude Code — Publicadas las páginas de episodio y la retirada de iVoox (fast-forward de `episode-pages` a `main`); producción verificada.
 - 2026-10-24 — Claude Code — Ep. 1-23 del podcast transcritos (Gemini, 0,41 $) y web rehecha: 34 páginas indexables. Disparo de `deploy.yml` desde el pipeline del podcast (falta el token).
+- 2026-12-20 — Claude Code — Web más profesional a petición de Rogert: Proyectos solo con FROGLM y Cutrepodcast (ES/EN). Quitadas las tarjetas de Homelab Live y Homelab, `lofi/` (~60 MB) e `img/lofi.png`, su CSS (`project-wide`, `project-media`, `project-shot`, `project-facts`, `.spec`) y la captura del precache (SW v11). Prueba nueva: solo esas dos tarjetas y `/lofi/` en 404.
